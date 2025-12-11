@@ -1,0 +1,26 @@
+{
+  "name": "highlight-ai-copilot",
+  "version": "1.0.0",
+  "description": "AI Copilot that highlights portions of your screen with step-by-step guidance",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --enable-logging"
+  },
+  "keywords": [
+    "electron",
+    "ai",
+    "copilot",
+    "screen-highlight",
+    "assistant"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^28.0.0"
+  },
+  "dependencies": {
+    "marked": "^11.1.0",
+    "uiohook-napi": "^1.5.4"
+  }
+}

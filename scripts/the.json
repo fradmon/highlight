@@ -1,0 +1,35 @@
+{
+  "name": "the",
+  "trigger": "the",
+  "response": "the",
+  "steps": [
+    {
+      "title": "Step 1",
+      "description": "",
+      "x": 63,
+      "y": 130,
+      "width": 136,
+      "height": 41,
+      "color": "#6366f1"
+    },
+    {
+      "title": "Step 2",
+      "description": "",
+      "x": 258,
+      "y": 263,
+      "width": 403,
+      "height": 227,
+      "color": "#8b5cf6"
+    },
+    {
+      "title": "Step 3",
+      "description": "",
+      "x": 675,
+      "y": 592,
+      "width": 302,
+      "height": 241,
+      "color": "#a855f7"
+    }
+  ],
+  "createdAt": "2025-12-09T04:20:32.332Z"
+}

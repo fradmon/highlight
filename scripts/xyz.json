@@ -1,0 +1,35 @@
+{
+  "name": "xyz",
+  "trigger": "xyz",
+  "response": "xyz",
+  "steps": [
+    {
+      "title": "Step 1",
+      "description": "Right click here",
+      "x": 1191,
+      "y": 740,
+      "width": 308,
+      "height": 43,
+      "color": "#6366f1"
+    },
+    {
+      "title": "Step 2",
+      "description": "select blending options",
+      "x": 1036,
+      "y": 606,
+      "width": 259,
+      "height": 40,
+      "color": "#8b5cf6"
+    },
+    {
+      "title": "Step 3",
+      "description": "click box",
+      "x": 610,
+      "y": 595,
+      "width": 30,
+      "height": 29,
+      "color": "#a855f7"
+    }
+  ],
+  "createdAt": "2025-12-09T17:18:37.442Z"
+}

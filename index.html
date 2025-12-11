@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Highlight AI</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Title Bar -->
+    <div class="title-bar" id="drag-region">
+      <div class="title-content">
+        <div class="logo-container">
+          <div class="logo-icon">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <span class="logo-text">highlight<span class="accent">.</span></span>
+        </div>
+        <div class="window-controls">
+          <button class="control-btn mini-mode" id="mini-mode-btn" title="Switch to Mini Mode">
+            <svg viewBox="0 0 24 24" fill="none" width="14" height="14">
+              <rect x="3" y="8" width="18" height="8" rx="4" stroke="currentColor" stroke-width="2"/>
+              <circle cx="8" cy="12" r="2" fill="currentColor"/>
+            </svg>
+          </button>
+          <button class="control-btn minimize" id="minimize-btn" title="Minimize">
+            <svg viewBox="0 0 12 12"><rect y="5" width="12" height="2" rx="1" fill="currentColor"/></svg>
+          </button>
+          <button class="control-btn close" id="close-btn" title="Close">
+            <svg viewBox="0 0 12 12"><path d="M1 1L11 11M1 11L11 1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab Navigation -->
+    <div class="tab-nav">
+      <button class="tab-btn active" data-tab="record">
+        <svg viewBox="0 0 24 24" fill="none" width="16" height="16">
+          <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+          <circle cx="12" cy="12" r="4" fill="currentColor"/>
+        </svg>
+        Record
+      </button>
+      <button class="tab-btn" data-tab="scripts">
+        <svg viewBox="0 0 24 24" fill="none" width="16" height="16">
+          <path d="M14 2H6C5.46957 2 4.96086 2.21071 4.58579 2.58579C4.21071 2.96086 4 3.46957 4 4V20C4 20.5304 4.21071 21.0391 4.58579 21.4142C4.96086 21.7893 5.46957 22 6 22H18C18.5304 22 19.0391 21.7893 19.4142 21.4142C19.7893 21.0391 20 20.5304 20 20V8L14 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M14 2V8H20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Scripts
+      </button>
+      <button class="tab-btn" data-tab="demo">
+        <svg viewBox="0 0 24 24" fill="none" width="16" height="16">
+          <polygon points="5,3 19,12 5,21" fill="currentColor"/>
+        </svg>
+        Demo
+      </button>
+    </div>
+
+    <!-- Record Tab -->
+    <div class="tab-content active" id="tab-record">
+      <div class="record-panel">
+        <!-- Script Name -->
+        <div class="form-group">
+          <label>Script Name</label>
+          <input type="text" id="script-name" placeholder="e.g., How to take a screenshot" class="form-input">
+        </div>
+
+        <!-- Trigger Phrase -->
+        <div class="form-group">
+          <label>Trigger Phrase</label>
+          <input type="text" id="trigger-phrase" placeholder="e.g., screenshot, capture screen" class="form-input">
+          <span class="form-hint">Keywords that activate this script</span>
+        </div>
+
+        <!-- Response Text -->
+        <div class="form-group">
+          <label>AI Response</label>
+          <textarea id="response-text" placeholder="Here's how to take a screenshot..." class="form-textarea" rows="3"></textarea>
+        </div>
+
+        <!-- Recording Button -->
+        <button class="record-btn" id="start-record-btn">
+          <div class="record-btn-icon">
+            <svg viewBox="0 0 24 24" fill="none" width="20" height="20">
+              <rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2"/>
+              <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/>
+            </svg>
+          </div>
+          <span>Draw Highlight Boxes</span>
+        </button>
+
+        <!-- Recorded Steps -->
+        <div class="recorded-steps" id="recorded-steps">
+          <div class="steps-header">
+            <span class="steps-title">Recorded Steps</span>
+            <button class="steps-clear" id="clear-steps-btn">Clear All</button>
+          </div>
+          <div class="steps-list" id="steps-list">
+            <div class="empty-state">
+              <svg viewBox="0 0 24 24" fill="none" width="32" height="32">
+                <rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M12 8V16M8 12H16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+              <p>No steps recorded yet</p>
+              <span>Click "Draw Highlight Boxes" to start</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Save Button -->
+        <button class="save-btn" id="save-script-btn" disabled>
+          <svg viewBox="0 0 24 24" fill="none" width="18" height="18">
+            <path d="M19 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V5C3 4.46957 3.21071 3.96086 3.58579 3.58579C3.96086 3.21071 4.46957 3 5 3H16L21 8V19C21 19.5304 20.7893 20.0391 20.4142 20.4142C20.0391 20.7893 19.5304 21 19 21Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M17 21V13H7V21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M7 3V8H15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Save Script
+        </button>
+      </div>
+    </div>
+
+    <!-- Scripts Tab -->
+    <div class="tab-content" id="tab-scripts">
+      <div class="scripts-panel">
+        <div class="scripts-list" id="scripts-list">
+          <div class="empty-state">
+            <svg viewBox="0 0 24 24" fill="none" width="32" height="32">
+              <path d="M14 2H6C5.46957 2 4.96086 2.21071 4.58579 2.58579C4.21071 2.96086 4 3.46957 4 4V20C4 20.5304 4.21071 21.0391 4.58579 21.4142C4.96086 21.7893 5.46957 22 6 22H18C18.5304 22 19.0391 21.7893 19.4142 21.4142C19.7893 21.0391 20 20.5304 20 20V8L14 2Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <p>No scripts saved yet</p>
+            <span>Record your first script to get started</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Demo Tab -->
+    <div class="tab-content" id="tab-demo">
+      <div class="demo-panel">
+        <div class="demo-header">
+          <h3>Demo Mode</h3>
+          <p>Type a trigger phrase to play a script</p>
+        </div>
+        
+        <div class="demo-chat" id="demo-chat">
+          <div class="welcome-message" id="demo-welcome">
+            <div class="welcome-icon">
+              <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="24" cy="24" r="20" stroke="url(#gradient2)" stroke-width="2"/>
+                <path d="M24 14V34M14 24H34" stroke="url(#gradient2)" stroke-width="2" stroke-linecap="round"/>
+                <defs>
+                  <linearGradient id="gradient2" x1="4" y1="4" x2="44" y2="44">
+                    <stop stop-color="#6366f1"/>
+                    <stop offset="1" stop-color="#ec4899"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+            <h2>Ready to Demo</h2>
+            <p>Your saved scripts will respond to trigger phrases</p>
+          </div>
+        </div>
+
+        <!-- Demo Input -->
+        <div class="demo-input-area">
+          <div class="input-container">
+            <textarea 
+              id="demo-input" 
+              placeholder="Ask me anything..."
+              rows="1"
+            ></textarea>
+            <button class="send-btn" id="demo-send-btn" title="Send message">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M22 2L11 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M22 2L15 22L11 13L2 9L22 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+          <div class="input-footer">
+            <span class="shortcut-hint">⌘⇧H to toggle</span>
+            <button class="clear-btn" id="demo-clear-btn" title="Clear highlights">
+              <svg viewBox="0 0 24 24" fill="none" width="14" height="14">
+                <path d="M3 6H5H21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M8 6V4C8 3.46957 8.21071 2.96086 8.58579 2.58579C8.96086 2.21071 9.46957 2 10 2H14C14.5304 2 15.0391 2.21071 15.4142 2.58579C15.7893 2.96086 16 3.46957 16 4V6M19 6V20C19 20.5304 18.7893 21.0391 18.4142 21.4142C18.0391 21.7893 17.5304 22 17 22H7C6.46957 22 5.96086 21.7893 5.58579 21.4142C5.21071 21.0391 5 20.5304 5 20V6H19Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>Clear</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

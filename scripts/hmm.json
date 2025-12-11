@@ -1,0 +1,44 @@
+{
+  "name": "hmm",
+  "trigger": "hmm",
+  "response": "hmm",
+  "steps": [
+    {
+      "title": "Step 1",
+      "description": "",
+      "x": 267,
+      "y": 373,
+      "width": 126,
+      "height": 30,
+      "color": "#6366f1"
+    },
+    {
+      "title": "Step 2",
+      "description": "",
+      "x": 609,
+      "y": 334,
+      "width": 125,
+      "height": 75,
+      "color": "#8b5cf6"
+    },
+    {
+      "title": "Step 3",
+      "description": "",
+      "x": 647,
+      "y": 585,
+      "width": 249,
+      "height": 129,
+      "color": "#a855f7"
+    },
+    {
+      "title": "Step 4",
+      "description": "",
+      "x": 466,
+      "y": 719,
+      "width": 129,
+      "height": 102,
+      "color": "#c026d3"
+    }
+  ],
+  "createdAt": "2025-12-09T04:53:40.602Z"
+}

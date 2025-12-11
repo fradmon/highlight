@@ -1,0 +1,53 @@
+{
+  "name": "fun",
+  "trigger": "fun",
+  "response": "fun",
+  "steps": [
+    {
+      "title": "Step 1",
+      "description": "",
+      "x": 93,
+      "y": 158,
+      "width": 77,
+      "height": 51,
+      "color": "#6366f1"
+    },
+    {
+      "title": "Step 2",
+      "description": "",
+      "x": 145,
+      "y": 287,
+      "width": 83,
+      "height": 63,
+      "color": "#8b5cf6"
+    },
+    {
+      "title": "Step 3",
+      "description": "",
+      "x": 198,
+      "y": 460,
+      "width": 93,
+      "height": 65,
+      "color": "#a855f7"
+    },
+    {
+      "title": "Step 4",
+      "description": "",
+      "x": 241,
+      "y": 585,
+      "width": 128,
+      "height": 99,
+      "color": "#c026d3"
+    },
+    {
+      "title": "Step 5",
+      "description": "",
+      "x": 363,
+      "y": 751,
+      "width": 134,
+      "height": 76,
+      "color": "#ec4899"
+    }
+  ],
+  "createdAt": "2025-12-09T17:30:29.543Z"
+}

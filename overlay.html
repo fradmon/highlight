@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Highlight Overlay</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: transparent;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .overlay-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+    }
+
+    .highlight-box {
+      position: absolute;
+      border: 3px solid;
+      border-radius: 12px;
+      background: transparent;
+      pointer-events: none;
+      animation: highlightAppear 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 
+        0 0 0 4px rgba(0, 0, 0, 0.3),
+        0 0 30px rgba(99, 102, 241, 0.3),
+        inset 0 0 30px rgba(99, 102, 241, 0.05);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    /* Demo mode - highlight boxes are always click-through */
+    body.demo-mode .highlight-box {
+      pointer-events: none;
+    }
+
+    .highlight-box.clicked {
+      animation: clickFlash 0.4s ease-out;
+    }
+
+    @keyframes clickFlash {
+      0% {
+        background: rgba(34, 197, 94, 0.4);
+        border-color: #22c55e;
+        box-shadow: 0 0 60px rgba(34, 197, 94, 0.6);
+      }
+      100% {
+        background: transparent;
+      }
+    }
+
+
+    @keyframes highlightAppear {
+      0% {
+        opacity: 0;
+        transform: scale(0.8);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .highlight-box::before {
+      content: '';
+      position: absolute;
+      inset: -3px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, 
+        rgba(99, 102, 241, 0.4) 0%, 
+        rgba(139, 92, 246, 0.2) 50%, 
+        rgba(236, 72, 153, 0.4) 100%);
+      z-index: -1;
+      animation: borderPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes borderPulse {
+      0%, 100% {
+        opacity: 0.6;
+      }
+      50% {
+        opacity: 1;
+      }
+    }
+
+    .highlight-label {
+      position: absolute;
+      top: -14px;
+      left: 12px;
+      padding: 4px 12px;
+      background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+      color: white;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(99, 102, 241, 0.4);
+      animation: labelBounce 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s both;
+      white-space: nowrap;
+    }
+
+    @keyframes labelBounce {
+      0% {
+        opacity: 0;
+        transform: translateY(10px) scale(0.8);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .highlight-description {
+      position: absolute;
+      bottom: -36px;
+      left: 50%;
+      transform: translateX(-50%);
+      text-align: center;
+      color: white;
+      font-size: 14px;
+      font-weight: 500;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+      animation: fadeIn 0.4s ease-out 0.3s both;
+      padding: 6px 16px;
+      background: rgba(0, 0, 0, 0.75);
+      border-radius: 8px;
+      backdrop-filter: blur(10px);
+      white-space: nowrap;
+      max-width: 500px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    /* Pulsing corner dots */
+    .highlight-corner {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background: white;
+      border-radius: 50%;
+      box-shadow: 0 0 10px rgba(99, 102, 241, 0.8);
+      animation: cornerPulse 1.5s ease-in-out infinite;
+    }
+
+    .highlight-corner.top-left {
+      top: -5px;
+      left: -5px;
+    }
+
+    .highlight-corner.top-right {
+      top: -5px;
+      right: -5px;
+      animation-delay: 0.2s;
+    }
+
+    .highlight-corner.bottom-left {
+      bottom: -5px;
+      left: -5px;
+      animation-delay: 0.4s;
+    }
+
+    .highlight-corner.bottom-right {
+      bottom: -5px;
+      right: -5px;
+      animation-delay: 0.6s;
+    }
+
+    @keyframes cornerPulse {
+      0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+      50% {
+        transform: scale(1.3);
+        opacity: 0.7;
+      }
+    }
+
+    /* Animated arrow pointer */
+    .highlight-arrow {
+      position: absolute;
+      width: 40px;
+      height: 40px;
+      animation: arrowBounce 1s ease-in-out infinite;
+    }
+
+    @keyframes arrowBounce {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-8px);
+      }
+    }
+
+    /* Scanning line effect */
+    .highlight-scan {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, 
+        transparent 0%, 
+        rgba(99, 102, 241, 0.8) 50%, 
+        transparent 100%);
+      animation: scanLine 2s ease-in-out infinite;
+    }
+
+    @keyframes scanLine {
+      0% {
+        top: 0;
+        opacity: 1;
+      }
+      100% {
+        top: 100%;
+        opacity: 0.3;
+      }
+    }
+
+    /* Step connector lines */
+    .connector-line {
+      position: absolute;
+      background: linear-gradient(180deg, 
+        rgba(99, 102, 241, 0.6) 0%, 
+        rgba(139, 92, 246, 0.3) 100%);
+      width: 3px;
+      border-radius: 2px;
+      animation: lineGrow 0.5s ease-out;
+      transform-origin: top;
+    }
+
+    @keyframes lineGrow {
+      from {
+        transform: scaleY(0);
+      }
+      to {
+        transform: scaleY(1);
+      }
+    }
+
+    /* Thinking border effect - ENHANCED */
+    .thinking-border {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      pointer-events: none;
+      z-index: 99999;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .thinking-border.active {
+      opacity: 1;
+    }
+
+    /* Main glowing border bars */
+    .thinking-glow {
+      position: absolute;
+    }
+
+    .thinking-glow:nth-child(1) {
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 6px;
+      background: linear-gradient(90deg, 
+        transparent 0%,
+        #6366f1 10%,
+        #a855f7 30%,
+        #ec4899 50%,
+        #f43f5e 70%,
+        #6366f1 90%,
+        transparent 100%);
+      background-size: 200% 100%;
+      animation: borderFlowRight 1.2s linear infinite, glowPulse 0.6s ease-in-out infinite;
+      filter: blur(2px);
+      box-shadow: 
+        0 0 20px #6366f1,
+        0 0 40px #a855f7,
+        0 0 60px rgba(236, 72, 153, 0.5),
+        0 0 80px rgba(99, 102, 241, 0.3);
+    }
+
+    .thinking-glow:nth-child(2) {
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 6px;
+      background: linear-gradient(90deg, 
+        transparent 0%,
+        #f43f5e 10%,
+        #ec4899 30%,
+        #a855f7 50%,
+        #6366f1 70%,
+        #f43f5e 90%,
+        transparent 100%);
+      background-size: 200% 100%;
+      animation: borderFlowLeft 1.2s linear infinite, glowPulse 0.6s ease-in-out infinite;
+      filter: blur(2px);
+      box-shadow: 
+        0 0 20px #ec4899,
+        0 0 40px #a855f7,
+        0 0 60px rgba(99, 102, 241, 0.5),
+        0 0 80px rgba(236, 72, 153, 0.3);
+    }
+
+    .thinking-glow:nth-child(3) {
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 6px;
+      background: linear-gradient(180deg, 
+        transparent 0%,
+        #6366f1 10%,
+        #a855f7 30%,
+        #ec4899 50%,
+        #f43f5e 70%,
+        #6366f1 90%,
+        transparent 100%);
+      background-size: 100% 200%;
+      animation: borderFlowDown 1.2s linear infinite, glowPulse 0.6s ease-in-out infinite;
+      filter: blur(2px);
+      box-shadow: 
+        0 0 20px #6366f1,
+        0 0 40px #a855f7,
+        0 0 60px rgba(236, 72, 153, 0.5);
+    }
+
+    .thinking-glow:nth-child(4) {
+      top: 0;
+      bottom: 0;
+      right: 0;
+      width: 6px;
+      background: linear-gradient(180deg, 
+        transparent 0%,
+        #f43f5e 10%,
+        #ec4899 30%,
+        #a855f7 50%,
+        #6366f1 70%,
+        #f43f5e 90%,
+        transparent 100%);
+      background-size: 100% 200%;
+      animation: borderFlowUp 1.2s linear infinite, glowPulse 0.6s ease-in-out infinite;
+      filter: blur(2px);
+      box-shadow: 
+        0 0 20px #ec4899,
+        0 0 40px #a855f7,
+        0 0 60px rgba(99, 102, 241, 0.5);
+    }
+
+    @keyframes borderFlowRight {
+      0% { background-position: 100% 0; }
+      100% { background-position: -100% 0; }
+    }
+
+    @keyframes borderFlowLeft {
+      0% { background-position: -100% 0; }
+      100% { background-position: 100% 0; }
+    }
+
+    @keyframes borderFlowDown {
+      0% { background-position: 0 -100%; }
+      100% { background-position: 0 100%; }
+    }
+
+    @keyframes borderFlowUp {
+      0% { background-position: 0 100%; }
+      100% { background-position: 0 -100%; }
+    }
+
+    @keyframes glowPulse {
+      0%, 100% { 
+        opacity: 0.8;
+        filter: blur(2px) brightness(1.2);
+      }
+      50% { 
+        opacity: 1;
+        filter: blur(4px) brightness(1.8);
+      }
+    }
+
+    /* Corner sparkles */
+    .thinking-border.active::before,
+    .thinking-border.active::after {
+      content: '';
+      position: absolute;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,0.9) 0%, rgba(167, 139, 250, 0.6) 40%, transparent 70%);
+      animation: cornerSparkle 0.8s ease-in-out infinite;
+    }
+
+    .thinking-border.active::before {
+      top: -5px;
+      left: -5px;
+      animation-delay: 0s;
+    }
+
+    .thinking-border.active::after {
+      bottom: -5px;
+      right: -5px;
+      animation-delay: 0.4s;
+    }
+
+    @keyframes cornerSparkle {
+      0%, 100% {
+        transform: scale(0.5);
+        opacity: 0.4;
+        box-shadow: 0 0 20px #a855f7, 0 0 40px #6366f1;
+      }
+      50% {
+        transform: scale(1.2);
+        opacity: 1;
+        box-shadow: 0 0 40px #ec4899, 0 0 80px #a855f7, 0 0 120px #6366f1;
+      }
+    }
+
+    /* Screen vignette overlay */
+    .thinking-border.active .thinking-vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at center, 
+        transparent 40%, 
+        rgba(99, 102, 241, 0.08) 70%,
+        rgba(139, 92, 246, 0.15) 100%);
+      animation: vignetteBreath 1.5s ease-in-out infinite;
+    }
+
+    @keyframes vignetteBreath {
+      0%, 100% { opacity: 0.6; }
+      50% { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="overlay-container" id="overlay-container"></div>
+  <script src="overlay.js"></script>
+</body>
+</html>
+

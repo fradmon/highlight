@@ -1,0 +1,44 @@
+{
+  "name": "flip",
+  "trigger": "flip",
+  "response": "flip",
+  "steps": [
+    {
+      "title": "Step 1",
+      "description": "1",
+      "x": 341,
+      "y": 338,
+      "width": 77,
+      "height": 78,
+      "color": "#6366f1"
+    },
+    {
+      "title": "Step 2",
+      "description": "2",
+      "x": 439,
+      "y": 480,
+      "width": 91,
+      "height": 116,
+      "color": "#8b5cf6"
+    },
+    {
+      "title": "Step 3",
+      "description": "3",
+      "x": 467,
+      "y": 699,
+      "width": 130,
+      "height": 143,
+      "color": "#a855f7"
+    },
+    {
+      "title": "Step 4",
+      "description": "4",
+      "x": 699,
+      "y": 575,
+      "width": 163,
+      "height": 120,
+      "color": "#c026d3"
+    }
+  ],
+  "createdAt": "2025-12-09T17:32:33.294Z"
+}

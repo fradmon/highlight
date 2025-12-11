@@ -1,0 +1,44 @@
+{
+  "name": "Shadow",
+  "trigger": "shadow",
+  "response": "Here's how you add a drop shadow to that layer!",
+  "steps": [
+    {
+      "title": "Step 1",
+      "description": "Right click 'layer 1'",
+      "x": 1187,
+      "y": 734,
+      "width": 312,
+      "height": 48,
+      "color": "#6366f1"
+    },
+    {
+      "title": "Step 2",
+      "description": "Select 'Blending Options'",
+      "x": 1035,
+      "y": 616,
+      "width": 262,
+      "height": 37,
+      "color": "#8b5cf6"
+    },
+    {
+      "title": "Step 3",
+      "description": "Toggle \"Drop Shadow' on",
+      "x": 408,
+      "y": 597,
+      "width": 35,
+      "height": 30,
+      "color": "#a855f7"
+    },
+    {
+      "title": "Step 4",
+      "description": "Click 'OK' to save changes",
+      "x": 1036,
+      "y": 223,
+      "width": 145,
+      "height": 43,
+      "color": "#c026d3"
+    }
+  ],
+  "createdAt": "2025-12-09T18:18:40.613Z"
+}

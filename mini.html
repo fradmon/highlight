@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Highlight Mini</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: transparent;
+      -webkit-app-region: drag;
+      user-select: none;
+    }
+
+    .mini-container {
+      background: rgba(18, 18, 20, 0.92);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 
+        0 8px 32px rgba(0, 0, 0, 0.4),
+        0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+    }
+
+    .mini-icon {
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      -webkit-app-region: no-drag;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      overflow: hidden;
+    }
+
+    .mini-icon:hover {
+      transform: scale(1.05);
+      box-shadow: 0 4px 16px rgba(99, 102, 241, 0.4);
+    }
+
+    .mini-icon svg {
+      width: 18px;
+      height: 18px;
+      color: white;
+    }
+
+    .mini-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* App indicator - icon only */
+    .app-indicator {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      -webkit-app-region: no-drag;
+    }
+
+    .app-icon {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .app-name {
+      display: none;
+    }
+
+    .mini-input-wrapper {
+      flex: 1;
+      position: relative;
+    }
+
+    .mini-input {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 10px 14px;
+      color: #f4f4f5;
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+      transition: all 0.2s;
+      -webkit-app-region: no-drag;
+    }
+
+    .mini-input::placeholder {
+      color: #71717a;
+    }
+
+    .mini-input:focus {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(99, 102, 241, 0.5);
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+    }
+
+    .mini-close {
+      width: 28px;
+      height: 28px;
+      background: transparent;
+      border: none;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: #71717a;
+      transition: all 0.2s;
+      -webkit-app-region: no-drag;
+    }
+
+    .mini-close:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: #f4f4f5;
+    }
+
+    .mini-close svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    /* Loading state */
+    .mini-container.loading .mini-icon {
+      animation: pulse 1s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+
+    /* Active demo state */
+    .mini-container.active {
+      border-color: rgba(99, 102, 241, 0.4);
+      box-shadow: 
+        0 8px 32px rgba(0, 0, 0, 0.4),
+        0 0 0 1px rgba(99, 102, 241, 0.2) inset,
+        0 0 20px rgba(99, 102, 241, 0.15);
+    }
+
+    /* Step indicator */
+    .step-indicator {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      background: rgba(99, 102, 241, 0.15);
+      border-radius: 8px;
+      -webkit-app-region: no-drag;
+    }
+
+    .mini-container.active .step-indicator {
+      display: flex;
+    }
+
+    .mini-container.active .mini-input-wrapper {
+      display: none;
+    }
+
+    .mini-container.active .app-indicator {
+      display: none;
+    }
+
+    /* Thinking state */
+    .mini-container.thinking {
+      animation: thinkingPulse 0.8s ease-in-out infinite;
+    }
+
+    @keyframes thinkingPulse {
+      0%, 100% { 
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(99, 102, 241, 0.2) inset;
+      }
+      50% { 
+        box-shadow: 0 8px 32px rgba(99, 102, 241, 0.3), 0 0 0 2px rgba(139, 92, 246, 0.4) inset;
+      }
+    }
+
+    .step-text {
+      color: #a5a5ff;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .step-number {
+      background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+      color: white;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .step-nav {
+      display: flex;
+      gap: 4px;
+    }
+
+    .step-btn {
+      width: 28px;
+      height: 28px;
+      background: rgba(255, 255, 255, 0.08);
+      border: none;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: #a1a1aa;
+      transition: all 0.15s;
+    }
+
+    .step-btn:hover {
+      background: rgba(99, 102, 241, 0.3);
+      color: white;
+    }
+
+    .step-btn:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+
+    .step-btn svg {
+      width: 14px;
+      height: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="mini-container" id="mini-container">
+    <div class="mini-icon" id="mini-icon" title="Open full app">
+      <svg viewBox="0 0 24 24" fill="none">
+        <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+
+    <div class="app-indicator" id="app-indicator">
+      <img class="app-icon" id="app-icon" src="" alt="">
+      <span class="app-name" id="app-name">Loading...</span>
+    </div>
+    
+    <div class="mini-input-wrapper">
+      <input 
+        type="text" 
+        class="mini-input" 
+        id="mini-input" 
+        placeholder="Ask me how to do something..."
+        autocomplete="off"
+        spellcheck="false"
+      >
+    </div>
+
+    <div class="step-indicator" id="step-indicator">
+      <span class="step-number" id="step-number">1/3</span>
+      <span class="step-text" id="step-text">Click here</span>
+      <div class="step-nav">
+        <button class="step-btn" id="prev-btn" title="Previous">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <button class="step-btn" id="next-btn" title="Next">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <button class="mini-close" id="mini-close" title="Close">
+      <svg viewBox="0 0 24 24" fill="none">
+        <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </div>
+
+  <script>
+    const container = document.getElementById('mini-container');
+    const input = document.getElementById('mini-input');
+    const closeBtn = document.getElementById('mini-close');
+    const iconBtn = document.getElementById('mini-icon');
+    const stepIndicator = document.getElementById('step-indicator');
+    const stepNumber = document.getElementById('step-number');
+    const stepText = document.getElementById('step-text');
+    const prevBtn = document.getElementById('prev-btn');
+    const nextBtn = document.getElementById('next-btn');
+    const appIndicator = document.getElementById('app-indicator');
+    const appIcon = document.getElementById('app-icon');
+    const appName = document.getElementById('app-name');
+
+    let savedScripts = [];
+    let currentScript = null;
+    let currentStepIndex = 0;
+    let isPlaying = false;
+    let isAdvancing = false;
+    let appUpdateInterval = null;
+
+    // Load scripts and start app tracking on init
+    async function init() {
+      savedScripts = await window.electronAPI.loadScripts();
+      updateFocusedApp();
+      // Update focused app every 2 seconds
+      appUpdateInterval = setInterval(updateFocusedApp, 2000);
+    }
+    init();
+
+    async function updateFocusedApp() {
+      try {
+        const app = await window.electronAPI.getFocusedApp();
+        console.log('Focused app:', app);
+        if (app && app.name) {
+          appName.textContent = app.name;
+          
+          // Use custom icon if available - show/hide entire indicator
+          if (app.customIcon) {
+            console.log('Loading icon:', app.customIcon);
+            appIcon.src = `file://${app.customIcon}`;
+            appIndicator.style.display = 'flex';
+            appIcon.onerror = (e) => {
+              console.log('Icon load error:', e);
+              appIndicator.style.display = 'none';
+            };
+          } else {
+            appIndicator.style.display = 'none';
+          }
+        }
+      } catch (e) {
+        console.error('Error:', e);
+        appIndicator.style.display = 'none';
+      }
+    }
+
+    // Close button
+    closeBtn.addEventListener('click', () => {
+      if (isPlaying) {
+        stopDemo();
+      }
+      if (appUpdateInterval) {
+        clearInterval(appUpdateInterval);
+      }
+      window.electronAPI.closeMini();
+    });
+
+    // Icon click - open full app
+    iconBtn.addEventListener('click', () => {
+      window.electronAPI.openFullApp();
+    });
+
+    // Input handling
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        handleQuery(input.value.trim());
+      }
+    });
+
+    function handleQuery(query) {
+      if (!query) return;
+      
+      container.classList.add('loading');
+      
+      // Find matching script
+      const lowerQuery = query.toLowerCase();
+      const matchingScript = savedScripts.find(script => {
+        const triggers = script.trigger.split(',').map(t => t.trim());
+        return triggers.some(trigger => lowerQuery.includes(trigger));
+      });
+
+      setTimeout(() => {
+        container.classList.remove('loading');
+        
+        if (matchingScript) {
+          startDemo(matchingScript);
+        } else {
+          // Brief shake animation to indicate no match
+          input.style.animation = 'shake 0.4s ease';
+          setTimeout(() => input.style.animation = '', 400);
+          input.value = '';
+          input.placeholder = 'No tutorial found. Try another...';
+          setTimeout(() => {
+            input.placeholder = 'Ask me how to do something...';
+          }, 2000);
+        }
+      }, 300);
+    }
+
+    function startDemo(script) {
+      currentScript = script;
+      currentStepIndex = 0;
+      isPlaying = true;
+      isAdvancing = true;
+      
+      container.classList.add('active');
+      container.classList.add('thinking');
+      window.electronAPI.setDemoMode(true);
+      window.electronAPI.setThinkingMode(true);
+      
+      input.value = '';
+      
+      // 3 second thinking before first step
+      setTimeout(() => {
+        window.electronAPI.setThinkingMode(false);
+        container.classList.remove('thinking');
+        isAdvancing = false;
+        showStep(0);
+      }, 3000);
+    }
+
+    function showStep(index) {
+      if (!currentScript || index < 0 || index >= currentScript.steps.length) return;
+      
+      currentStepIndex = index;
+      const step = currentScript.steps[index];
+      
+      // Update indicator
+      stepNumber.textContent = `${index + 1}/${currentScript.steps.length}`;
+      stepText.textContent = step.title || `Step ${index + 1}`;
+      
+      // Update nav buttons
+      prevBtn.disabled = index === 0;
+      nextBtn.disabled = index === currentScript.steps.length - 1;
+      
+      // Show highlight
+      window.electronAPI.updateHighlights([{
+        x: step.x,
+        y: step.y,
+        width: step.width,
+        height: step.height,
+        label: step.title,
+        description: step.description,
+        color: step.color
+      }]);
+
+      // Set bounds for click detection
+      window.electronAPI.setHighlightBounds({
+        x: step.x,
+        y: step.y,
+        width: step.width,
+        height: step.height
+      });
+    }
+
+    function stopDemo() {
+      isPlaying = false;
+      isAdvancing = false;
+      currentScript = null;
+      currentStepIndex = 0;
+      
+      container.classList.remove('active');
+      container.classList.remove('thinking');
+      window.electronAPI.setDemoMode(false);
+      window.electronAPI.setThinkingMode(false);
+      window.electronAPI.clearHighlights();
+    }
+
+    // Advance demo with thinking animation (like main app)
+    function advanceDemo() {
+      if (!isPlaying || isAdvancing) return;
+      
+      // Check if we're on the last step
+      if (currentStepIndex >= currentScript.steps.length - 1) {
+        // Last step was clicked, end the demo
+        stopDemo();
+        return;
+      }
+      
+      isAdvancing = true;
+      prevBtn.disabled = true;
+      nextBtn.disabled = true;
+      container.classList.add('thinking');
+      
+      // Show thinking effect
+      window.electronAPI.setThinkingMode(true);
+      
+      setTimeout(() => {
+        window.electronAPI.setThinkingMode(false);
+        container.classList.remove('thinking');
+        showStep(currentStepIndex + 1);
+        isAdvancing = false;
+        
+        // Update button states
+        prevBtn.disabled = currentStepIndex === 0;
+        nextBtn.disabled = currentStepIndex === currentScript.steps.length - 1;
+      }, 3000);
+    }
+
+    // Navigation
+    prevBtn.addEventListener('click', () => {
+      if (currentStepIndex > 0 && !isAdvancing) {
+        showStep(currentStepIndex - 1);
+      }
+    });
+
+    nextBtn.addEventListener('click', () => {
+      if (currentScript && !isAdvancing) {
+        advanceDemo();
+      }
+    });
+
+    // Listen for highlight clicks to advance
+    window.electronAPI.onHighlightClicked(() => {
+      if (isPlaying && currentScript && !isAdvancing) {
+        advanceDemo();
+      }
+    });
+
+    // Keyboard shortcuts
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (isPlaying) {
+          stopDemo();
+        } else {
+          window.electronAPI.closeMini();
+        }
+      }
+      
+      if (isPlaying) {
+        if (e.key === 'ArrowRight' || e.key === ' ') {
+          e.preventDefault();
+          nextBtn.click();
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          prevBtn.click();
+        }
+      }
+    });
+  </script>
+</body>
+</html>
+
